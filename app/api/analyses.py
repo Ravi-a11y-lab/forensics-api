@@ -1,7 +1,7 @@
 from celery.result import AsyncResult
-from fastapi import APIRouter, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from kombu.exceptions import OperationalError
-
+from app.api.deps import require_api_key
 from app.core.config import settings
 from app.schemas.analysis import (
     AnalysisCreated,
@@ -17,7 +17,11 @@ from app.services.storage import (
 from app.workers.celery_app import celery_app
 from app.workers.names import ANALYZE_TASK
 
-router = APIRouter(prefix="/v1/analyses", tags=["analyses"])
+router = APIRouter(
+    prefix="/v1/analyses", 
+    tags=["analyses"],
+    dependencies=[Depends(require_api_key)],
+    )
 
 
 @router.post("", response_model=AnalysisCreated, status_code=202)

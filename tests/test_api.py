@@ -6,7 +6,7 @@ from app.main import app
 from app.workers.celery_app import celery_app
 from app.workers.names import ANALYZE_TASK
 
-client = TestClient(app)
+client = TestClient(app, headers={"X-API-Key": "test-key"})
 JPEG = b"\xff\xd8\xff\xe0" + b"x" * 100
 
 
