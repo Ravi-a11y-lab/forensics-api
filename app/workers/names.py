@@ -1,0 +1,1 @@
+ANALYZE_TASK = "app.workers.tasks.analyze"
