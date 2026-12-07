@@ -9,7 +9,8 @@ class Settings(BaseSettings):
     redis_url: str = "redis://localhost:6379/0"
     upload_dir: Path = Path("./data/uploads")
     max_upload_mb: int = 20
-    api_key_hashes: str = ""  # comma-separated SHA-256 hex digests
+    api_key_hashes: str = "" # comma-separated SHA-256 hex digests
+    rate_limit_per_minute: int = 30
 
     @property
     def api_key_hash_set(self) -> set[str]:
