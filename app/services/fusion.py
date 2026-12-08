@@ -11,6 +11,8 @@ REASON_CODES = frozenset(
         "face_mismatch",
         "liveness_failed",
         "no_signal",
+        "invalid_image",
+        "image_too_large",
     }
 )
 
