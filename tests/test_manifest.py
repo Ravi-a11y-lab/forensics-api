@@ -157,3 +157,13 @@ def test_command_line_fails_when_nothing_is_labelled(tmp_path):
     touch(tmp_path, "x/a.jpg")
     with pytest.raises(SystemExit):
         main([str(tmp_path), "--source", "ds", "--out", str(tmp_path / "m.csv")])
+
+def test_subsample_does_not_bias_the_later_train_val_test_split():
+    from app.ml.splits import assign_splits
+
+    kept = subsample(make_samples(5000, 5000), 1000)
+    splits = assign_splits(kept)
+    total = len(kept)
+    assert 0.62 <= len(splits["train"]) / total <= 0.78
+    assert 0.10 <= len(splits["val"]) / total <= 0.20
+    assert 0.10 <= len(splits["test"]) / total <= 0.20

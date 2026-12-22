@@ -71,17 +71,16 @@ def scan_directory(
 
 
 def subsample(samples: list[Sample], max_per_class: int, seed: str = "v1") -> list[Sample]:
-    """Keep at most max_per_class samples of each label, chosen by hash order so
-    the same input always gives the same selection."""
     if max_per_class < 1:
         raise ValueError("max_per_class must be at least 1")
     kept: list[Sample] = []
     for label in (0, 1):
         pool = [s for s in samples if s.label == label]
-        pool.sort(key=lambda s: hashlib.sha256(f"{seed}:{s.source}/{s.path}".encode()).hexdigest())
+        pool.sort(
+            key=lambda s: hashlib.sha256(f"subsample:{seed}:{s.source}/{s.path}".encode()).hexdigest()
+        )
         kept.extend(pool[:max_per_class])
     return sorted(kept, key=lambda s: (s.source, s.path))
-
 
 def write_manifest(samples: list[Sample], path: Path) -> None:
     with open(path, "w", newline="", encoding="utf-8") as f:
